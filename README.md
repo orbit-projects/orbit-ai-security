@@ -12,7 +12,7 @@ See [the architecture guide](docs/architecture.md) for ownership, contracts, sec
 
 ## Status
 
-This repository is in pre-alpha development. The README and architecture guide define the intended boundary; they do not claim that every listed capability is implemented. Release notes and tests identify the behavior that is available in each version.
+This repository is in pre-alpha development. The first version defines Pydantic inspection and tool-authorization contracts, a deny-all safe default, and an explicit actor/tool allow-list with optional human review. It does not claim to detect every prompt injection or sensitive-data pattern; detection engines must be selected and evaluated separately.
 
 ## Installation
 

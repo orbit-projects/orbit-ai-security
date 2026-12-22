@@ -6,6 +6,17 @@ Define input and output safety boundaries, prompt-injection handling, sensitive-
 
 This repository owns the named boundary above. It depends on `orbit-ai` for shared AI contracts when needed and must not copy those contracts into a private parallel namespace. Provider-specific behavior, credentials, transport details, and vendor error translation belong in provider adapters.
 
+The initial implementation provides `ContentInspectionRequest` and `ContentInspectionResult`, a
+`ContentInspector` protocol, and `ToolAuthorizer` policy contracts. `DenyAllToolAuthorizer` blocks
+tool execution unless an application explicitly selects another policy. `AllowListToolAuthorizer`
+matches actor and tool grants; a grant can require human review. Exact actor grants take precedence
+over wildcard actor grants.
+
+These contracts do not include a prompt-injection classifier, PII detector, or content safety model.
+Detection quality depends on the selected engine, data, language, and threat model. No scanner
+should be presented as complete protection. Applications must keep authorization independent from
+model output and must not execute a tool merely because an inspector returned a low risk score.
+
 ## Contract principles
 
 - Use typed, validated Pydantic v2 models at public data boundaries where validation is required.
