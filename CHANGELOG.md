@@ -6,6 +6,7 @@ All notable changes to `orbit-ai-security` are documented here.
 
 ### Added
 
+- Added a local example for deny-all, explicit actor/tool grants, and review decisions.
 - Established the initial repository boundary and development policy.
 - Use the upstream Orbit AI repository in CI, skip editable workspace dependencies during audit,
   and upgrade setuptools before the Python 3.11 audit.
