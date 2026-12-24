@@ -4,6 +4,10 @@ All notable changes to `orbit-ai-security` are documented here.
 
 ## [0.1.0a1] - Unreleased
 
+### Changed
+
+- Point package metadata source, issue, and documentation links to the Orbit Projects repository.
+
 ### Added
 
 - Added a local example for deny-all, explicit actor/tool grants, and review decisions.
