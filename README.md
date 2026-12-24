@@ -23,6 +23,49 @@ contracts and this package from a local Orbit workspace:
 python -m pip install -e ./orbit-ai -e './orbit-ai-security[dev]'
 ```
 
+## Local tool authorization
+
+The built-in policies decide whether an actor may use a named tool. They do not inspect content
+for prompt injection or sensitive data; those checks require an application-selected inspector.
+
+```python
+import asyncio
+
+from orbit_ai_security import (
+    AllowListToolAuthorizer,
+    DenyAllToolAuthorizer,
+    ToolAuthorizationRequest,
+    ToolGrant,
+    TrustBoundary,
+)
+
+
+async def main() -> None:
+    request = ToolAuthorizationRequest(
+        actor_id="operator-1",
+        tool_name="lookup_order",
+        session_id="session-1",
+        source=TrustBoundary.PROVIDER_OUTPUT,
+        arguments={"order_id": "order-123"},
+    )
+
+    default_decision = await DenyAllToolAuthorizer().authorize(request)
+    print(default_decision.effect.value)  # deny
+
+    policy = AllowListToolAuthorizer(
+        [ToolGrant(actor_id="operator-1", tool_name="lookup_order")],
+        policy_id="orders-v1",
+    )
+    decision = await policy.authorize(request)
+    print(decision.effect.value)  # allow
+
+
+asyncio.run(main())
+```
+
+An exact actor/tool grant is required for the allow result. Set `requires_review=True` on a grant
+to return a review decision; this package does not implement the human approval workflow.
+
 ## Development
 
 Read [CONTRIBUTING.md](CONTRIBUTING.md) before making changes. The [development and release
