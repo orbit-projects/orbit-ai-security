@@ -11,3 +11,5 @@ All notable changes to `orbit-ai-security` are documented here.
   and upgrade setuptools before the Python 3.11 audit.
 - Added bounded content-inspection and tool-authorization models with explicit decisions.
 - Added deny-all and actor/tool allow-list policies, including optional human approval gates.
+- Corrected the unpublished package installation instructions and added development/release gates
+  for the security contracts.
