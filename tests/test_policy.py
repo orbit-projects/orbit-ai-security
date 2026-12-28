@@ -17,6 +17,8 @@ from __future__ import annotations
 
 import asyncio
 
+import pytest
+
 from orbit_ai_security import (
     AllowListToolAuthorizer,
     ContentInspectionRequest,
@@ -86,6 +88,14 @@ def test_exact_grant_takes_precedence_over_wildcard_review() -> None:
 
     assert decision.effect is SecurityEffect.ALLOW
     assert decision.category is SecurityCategory.AUTHORIZED
+
+
+def test_authorizers_reject_blank_and_oversized_policy_ids() -> None:
+    for invalid_policy_id in ("", "   ", "p" * 129):
+        with pytest.raises(ValueError, match="policy_id"):
+            DenyAllToolAuthorizer(policy_id=invalid_policy_id)
+        with pytest.raises(ValueError, match="policy_id"):
+            AllowListToolAuthorizer([], policy_id=invalid_policy_id)
 
 
 def test_content_and_tool_arguments_are_hidden_from_representations() -> None:

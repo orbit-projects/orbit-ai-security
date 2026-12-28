@@ -10,7 +10,8 @@ The initial implementation provides `ContentInspectionRequest` and `ContentInspe
 `ContentInspector` protocol, and `ToolAuthorizer` policy contracts. `DenyAllToolAuthorizer` blocks
 tool execution unless an application explicitly selects another policy. `AllowListToolAuthorizer`
 matches actor and tool grants; a grant can require human review. Exact actor grants take precedence
-over wildcard actor grants.
+over wildcard actor grants. Both built-in authorizers require a non-empty, non-whitespace policy
+identifier of at most 128 characters.
 
 These contracts do not include a prompt-injection classifier, PII detector, or content safety model.
 Detection quality depends on the selected engine, data, language, and threat model. No scanner

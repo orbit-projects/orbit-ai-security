@@ -6,6 +6,7 @@ All notable changes to `orbit-ai-security` are documented here.
 
 ### Changed
 
+- Validate policy identifiers when either built-in authorizer is constructed.
 - Point package metadata source, issue, and documentation links to the Orbit Projects repository.
 
 ### Added
