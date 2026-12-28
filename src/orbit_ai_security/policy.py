@@ -116,6 +116,12 @@ class ContentInspectionResult(BaseModel):
     redacted_content: str | None = Field(default=None, max_length=4_194_304, repr=False)
 
 
+def _validated_policy_id(policy_id: str) -> str:
+    if not policy_id or not policy_id.strip() or len(policy_id) > 128:
+        raise ValueError("policy_id must contain between 1 and 128 non-whitespace characters")
+    return policy_id
+
+
 @runtime_checkable
 class ToolAuthorizer(Protocol):
     """Application policy interface required before executing a model-requested tool."""
@@ -137,9 +143,7 @@ class AllowListToolAuthorizer:
 
     def __init__(self, grants: Sequence[ToolGrant], *, policy_id: str) -> None:
         """Create a fixed, auditable set of grants for one application policy."""
-        if not policy_id or len(policy_id) > 128:
-            raise ValueError("policy_id must contain between 1 and 128 characters")
-        self._policy_id = policy_id
+        self._policy_id = _validated_policy_id(policy_id)
         self._grants = frozenset(grants)
 
     async def authorize(self, request: ToolAuthorizationRequest) -> SecurityDecision:
@@ -188,7 +192,7 @@ class DenyAllToolAuthorizer:
 
     def __init__(self, *, policy_id: str = "deny-all") -> None:
         """Create a policy that can be safely used when authorization is not configured."""
-        self._policy_id = policy_id
+        self._policy_id = _validated_policy_id(policy_id)
 
     async def authorize(self, request: ToolAuthorizationRequest) -> SecurityDecision:
         """Deny the request without retaining or displaying its arguments."""
