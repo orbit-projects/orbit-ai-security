@@ -6,6 +6,7 @@ All notable changes to `orbit-ai-security` are documented here.
 
 ### Changed
 
+- Remove workspace-specific sibling checkout instructions from the README and development guides.
 - Validate policy identifiers when either built-in authorizer is constructed.
 - Point package metadata source, issue, and documentation links to the Orbit Projects repository.
 
