@@ -16,11 +16,11 @@ This repository is in pre-alpha development. The first version defines Pydantic 
 
 ## Installation
 
-The package has not been published and targets Python 3.11 through 3.14. Install the sibling AI
-contracts and this package from a local Orbit workspace:
+The package supports Python 3.11 through 3.14. Install its development extra in an environment
+where the declared Orbit dependencies are available:
 
 ```bash
-python -m pip install -e ./orbit-ai -e './orbit-ai-security[dev]'
+python -m pip install -e '.[dev]'
 ```
 
 ## Local tool authorization

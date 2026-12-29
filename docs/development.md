@@ -7,11 +7,11 @@ changing these security boundaries.
 
 ## Local setup
 
-The package supports CPython 3.11 through 3.14. From the workspace root, install the local AI
-contracts and development tools:
+The package supports CPython 3.11 through 3.14. From this repository, install the development tools
+and dependencies declared in package metadata:
 
 ```bash
-python -m pip install -e ./orbit-ai -e './orbit-ai-security[dev]'
+python -m pip install -e '.[dev]'
 ```
 
 Run the repository's baseline checks from its root:
